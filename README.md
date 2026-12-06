@@ -1,7 +1,7 @@
 betaLB
 ================
 Ivan Jacob Agaloos Pesigan
-2026-12-06 07:42:07
+2026-12-06 07:52:46
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
