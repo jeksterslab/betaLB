@@ -28,7 +28,8 @@
   sigma[-1L, 1L] <- sigma[1L, -1L] <- drop(x = a_mat %*% beta)
   par <- .LBPack(sigma = sigma)
   list(
-    sigma = sigma, par = par,
+    sigma = sigma,
+    par = par,
     loss = data$n * log(x = error_reduced / error_full)
   )
 }

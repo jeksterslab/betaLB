@@ -137,12 +137,14 @@
 #' @family Beta Likelihood-Based Functions
 #' @keywords betaLB std
 #' @export
-BetaLB <- function(object,
-                   type = "mvn",
-                   alpha = c(0.05, 0.01, 0.001),
-                   std_y = TRUE,
-                   std_x = NULL,
-                   control = list()) {
+BetaLB <- function(
+  object,
+  type = "mvn",
+  alpha = c(0.05, 0.01, 0.001),
+  std_y = TRUE,
+  std_x = NULL,
+  control = list()
+) {
   data <- .LBData(object = object)
   args <- .CheckLBArguments(
     type = type,

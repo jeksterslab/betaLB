@@ -17,7 +17,8 @@
 .LBObjective <- function(par, data, target, squared = FALSE) {
   decoded <- .LBUnpack(par = par, k = nrow(x = data$sigma))
   effect <- .LBEffect(
-    sigma = decoded$sigma, target = target,
+    sigma = decoded$sigma,
+    target = target,
     units = data$units
   )
   if (squared) {
@@ -31,7 +32,8 @@
     derivative <- effect$jacobian[1L, ]
   }
   g_mat <- matrix(
-    data = 0, nrow = nrow(x = data$sigma),
+    data = 0,
+    nrow = nrow(x = data$sigma),
     ncol = ncol(x = data$sigma)
   )
   diagonal <- decoded$ij[, 1L] == decoded$ij[, 2L]

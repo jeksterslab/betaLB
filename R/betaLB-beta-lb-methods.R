@@ -33,10 +33,12 @@
 #'
 #' @keywords methods
 #' @export
-print.betalb <- function(x,
-                         alpha = NULL,
-                         digits = 4,
-                         ...) {
+print.betalb <- function(
+  x,
+  alpha = NULL,
+  digits = 4,
+  ...
+) {
   print.summary.betalb(
     x = summary.betalb(
       object = x,
@@ -81,10 +83,12 @@ print.betalb <- function(x,
 #'
 #' @keywords methods
 #' @export
-summary.betalb <- function(object,
-                           alpha = NULL,
-                           digits = 4,
-                           ...) {
+summary.betalb <- function(
+  object,
+  alpha = NULL,
+  digits = 4,
+  ...
+) {
   bad_digits <- !is.numeric(x = digits) || length(x = digits) != 1L ||
     !is.finite(x = digits) || digits < 0 || digits != floor(x = digits)
   if (bad_digits) {
@@ -149,8 +153,10 @@ summary.betalb <- function(object,
 #'
 #' @keywords methods
 #' @export
-print.summary.betalb <- function(x,
-                                 ...) {
+print.summary.betalb <- function(
+  x,
+  ...
+) {
   print_summary <- attr(
     x = x,
     which = "print_summary"
@@ -212,8 +218,10 @@ print.summary.betalb <- function(x,
 #'
 #' @keywords methods
 #' @export
-vcov.betalb <- function(object,
-                        ...) {
+vcov.betalb <- function(
+  object,
+  ...
+) {
   stop("A covariance matrix is not defined for likelihood-based intervals.")
 }
 
@@ -244,8 +252,10 @@ vcov.betalb <- function(object,
 #'
 #' @keywords methods
 #' @export
-coef.betalb <- function(object,
-                        ...) {
+coef.betalb <- function(
+  object,
+  ...
+) {
   object$est
 }
 
@@ -285,10 +295,12 @@ coef.betalb <- function(object,
 #'
 #' @keywords methods
 #' @export
-confint.betalb <- function(object,
-                           parm = NULL,
-                           level = 0.95,
-                           ...) {
+confint.betalb <- function(
+  object,
+  parm = NULL,
+  level = 0.95,
+  ...
+) {
   bad_level <- !is.numeric(x = level) || length(x = level) != 1L ||
     !is.finite(x = level) || level <= 0 || level >= 1
   if (bad_level) {

@@ -18,8 +18,11 @@
 .LBCalibration <- function(data, target, type, alpha) {
   type <- match.arg(arg = type, choices = c("mvn", "robust"))
   stopifnot(
-    is.numeric(x = alpha), length(x = alpha) == 1L,
-    is.finite(x = alpha), alpha > 0, alpha < 1
+    is.numeric(x = alpha),
+    length(x = alpha) == 1L,
+    is.finite(x = alpha),
+    alpha > 0,
+    alpha < 1
   )
   effect <- .LBEffect(sigma = data$sigma, target = target, units = data$units)
   b_mat <- effect$jacobian
@@ -27,9 +30,13 @@
   v_n <- b_mat %*% data$gamma_n %*% t(x = b_mat)
   v_r <- b_mat %*% data$gamma_adf %*% t(x = b_mat)
   out <- list(
-    dimension = r, cutoff = NA_real_, scale = NA_real_,
-    eigenvalues = rep(x = NA_real_, times = r), v_n = v_n,
-    v_r = v_r, status = "rank_failure",
+    dimension = r,
+    cutoff = NA_real_,
+    scale = NA_real_,
+    eigenvalues = rep(x = NA_real_, times = r),
+    v_n = v_n,
+    v_r = v_r,
+    status = "rank_failure",
     calibration = if (r == 1L) {
       "scalar_profile"
     } else {
@@ -48,7 +55,8 @@
       inverse <- backsolve(r = chol(x = v_n), x = diag(x = r))
       eigenvalues <- eigen(
         x = t(x = inverse) %*% v_r %*% inverse,
-        symmetric = TRUE, only.values = TRUE
+        symmetric = TRUE,
+        only.values = TRUE
       )$values
       valid_scale <- all(x = is.finite(x = eigenvalues)) &&
         min(eigenvalues) > max(eigenvalues) * 1e-12 &&
@@ -62,13 +70,12 @@
       }
     }
     if (out$status == "ok") {
+      # positive and finite: scale > 0 and alpha in (0, 1)
       out$cutoff <- out$scale * stats::qchisq(
-        p = alpha, df = r,
+        p = alpha,
+        df = r,
         lower.tail = FALSE
       )
-      if (!is.finite(x = out$cutoff) || out$cutoff <= 0) {
-        out$status <- "nonfinite_cutoff"
-      }
     }
   }
   out

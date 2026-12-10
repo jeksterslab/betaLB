@@ -5,7 +5,8 @@ lapply(
     testthat::skip_on_cran()
     testthat::test_that(
       desc = paste(
-        text, "matches regression identities and finite differences"
+        text,
+        "matches regression identities and finite differences"
       ),
       code = {
         fit <- stats::lm(
@@ -14,8 +15,14 @@ lapply(
         )
         d <- betaLB:::.LBData(object = fit)
         for (family in c(
-          "beta", "diff", "sr", "pr", "local_f",
-          "rsq", "delta", "block_f"
+          "beta",
+          "diff",
+          "sr",
+          "pr",
+          "local_f",
+          "rsq",
+          "delta",
+          "block_f"
         )) {
           target <- list(
             family = family,
@@ -26,25 +33,30 @@ lapply(
             }
           )
           effect <- betaLB:::.LBEffect(
-            sigma = d$sigma, target = target,
+            sigma = d$sigma,
+            target = target,
             units = d$units
           )
           fd <- vapply(
-            X = seq_len(length.out = nrow(x = d$ij)), FUN = function(j) {
+            X = seq_len(length.out = nrow(x = d$ij)),
+            FUN = function(j) {
               up <- down <- d$sigma
               row <- d$ij[j, 1L]
               col <- d$ij[j, 2L]
               up[row, col] <- up[col, row] <- up[row, col] + 1e-6
               down[row, col] <- down[col, row] <- down[row, col] - 1e-6
               (betaLB:::.LBEffect(
-                sigma = up, target = target,
+                sigma = up,
+                target = target,
                 units = d$units
               )$value -
                 betaLB:::.LBEffect(
-                  sigma = down, target = target,
+                  sigma = down,
+                  target = target,
                   units = d$units
                 )$value) / 2e-6
-            }, FUN.VALUE = numeric(length = length(x = effect$value))
+            },
+            FUN.VALUE = numeric(length = length(x = effect$value))
           )
           testthat::expect_equal(
             object = effect$jacobian,
@@ -56,7 +68,8 @@ lapply(
           )
         }
         slope <- betaLB:::.LBEffect(
-          sigma = d$sigma, target = list(family = "beta", index = 1L),
+          sigma = d$sigma,
+          target = list(family = "beta", index = 1L),
           units = d$units
         )$value
         testthat::expect_equal(
@@ -66,7 +79,8 @@ lapply(
             stats::sd(x = betaLB::nas1982$QUALITY)
         )
         block <- betaLB:::.LBEffect(
-          sigma = d$sigma, target = list(family = "delta", index = c(1L, 2L)),
+          sigma = d$sigma,
+          target = list(family = "delta", index = c(1L, 2L)),
           units = d$units
         )$value
         reduced <- stats::lm(
@@ -79,7 +93,8 @@ lapply(
             summary(object = reduced)$r.squared
         )
         pr <- betaLB:::.LBEffect(
-          sigma = d$sigma, target = list(family = "pr", index = 1L),
+          sigma = d$sigma,
+          target = list(family = "pr", index = 1L),
           units = d$units
         )$value
         t_stat <- summary(object = fit)$coefficients[2L, "t value"]

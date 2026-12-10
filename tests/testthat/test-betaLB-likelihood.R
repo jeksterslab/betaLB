@@ -5,7 +5,8 @@ lapply(
     testthat::skip_on_cran()
     testthat::test_that(
       desc = paste(
-        text, "uses ML moments and analytic likelihood derivatives"
+        text,
+        "uses ML moments and analytic likelihood derivatives"
       ),
       code = {
         fit <- stats::lm(
@@ -19,8 +20,10 @@ lapply(
           betaLB::nas1982$PCTGRT
         )
         centered <- sweep(
-          x = z, MARGIN = 2L,
-          STATS = colMeans(x = z), FUN = "-"
+          x = z,
+          MARGIN = 2L,
+          STATS = colMeans(x = z),
+          FUN = "-"
         )
         testthat::expect_equal(
           object = unname(obj = d$sigma * tcrossprod(x = d$units)),
@@ -37,18 +40,21 @@ lapply(
         )
         par <- par + seq_along(along.with = par) / 50
         fd <- vapply(
-          X = seq_along(along.with = par), FUN = function(j) {
+          X = seq_along(along.with = par),
+          FUN = function(j) {
             up <- down <- par
             up[j] <- up[j] + 1e-6
             down[j] <- down[j] - 1e-6
             loss_up <- betaLB:::.LBLoss(par = up, data = d)$value
             loss_down <- betaLB:::.LBLoss(par = down, data = d)$value
             (loss_up - loss_down) / 2e-6
-          }, FUN.VALUE = numeric(length = 1)
+          },
+          FUN.VALUE = numeric(length = 1)
         )
         testthat::expect_equal(
           object = betaLB:::.LBLoss(par = par, data = d)$gradient,
-          expected = fd, tolerance = 1e-6
+          expected = fd,
+          tolerance = 1e-6
         )
         null <- betaLB:::.LBNull(data = d, index = 1L)
         reduced <- stats::lm(formula = QUALITY ~ PCTGRT, data = betaLB::nas1982)
@@ -63,24 +69,31 @@ lapply(
         )
         testthat::expect_error(
           object = betaLB:::.LBData(object = stats::lm(
-            formula = QUALITY ~ NARTIC - 1, data = betaLB::nas1982
-          )), regexp = "intercept"
+            formula = QUALITY ~ NARTIC - 1,
+            data = betaLB::nas1982
+          )),
+          regexp = "intercept"
         )
         testthat::expect_error(
           object = betaLB:::.LBData(object = stats::lm(
-            formula = QUALITY ~ NARTIC, data = betaLB::nas1982, weights = rep(
+            formula = QUALITY ~ NARTIC,
+            data = betaLB::nas1982,
+            weights = rep(
               x = 1,
               times = 46
             )
-          )), regexp = "Weights"
+          )),
+          regexp = "Weights"
         )
         testthat::expect_error(
           object = betaLB:::.LBData(object = stats::lm(
-            formula = y ~ x, data = data.frame(
+            formula = y ~ x,
+            data = data.frame(
               y = betaLB::nas1982$NARTIC,
               x = betaLB::nas1982$NARTIC
             )
-          )), regexp = "rank|covariance|residual"
+          )),
+          regexp = "rank|covariance|residual"
         )
       }
     )

@@ -15,12 +15,14 @@
 #' @examples
 #' # Used by the exported effect size functions.
 #' @noRd
-.ESLB <- function(object,
-                  effect,
-                  alpha,
-                  blocks,
-                  fun,
-                  call) {
+.ESLB <- function(
+  object,
+  effect,
+  alpha,
+  blocks,
+  fun,
+  call
+) {
   args <- .CheckLBArguments(
     type = object$args$type,
     alpha = alpha,

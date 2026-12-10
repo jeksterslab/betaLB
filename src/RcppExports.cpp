@@ -27,55 +27,9 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
-// LBInspectCpp
-Rcpp::List LBInspectCpp(const arma::vec& par, const arma::mat& sample, const arma::vec& units, const double n, const int family, const arma::uvec& index, const arma::vec& std_x, const bool std_y, const bool squared);
-RcppExport SEXP _betaLB_LBInspectCpp(SEXP parSEXP, SEXP sampleSEXP, SEXP unitsSEXP, SEXP nSEXP, SEXP familySEXP, SEXP indexSEXP, SEXP std_xSEXP, SEXP std_ySEXP, SEXP squaredSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const arma::vec& >::type par(parSEXP);
-    Rcpp::traits::input_parameter< const arma::mat& >::type sample(sampleSEXP);
-    Rcpp::traits::input_parameter< const arma::vec& >::type units(unitsSEXP);
-    Rcpp::traits::input_parameter< const double >::type n(nSEXP);
-    Rcpp::traits::input_parameter< const int >::type family(familySEXP);
-    Rcpp::traits::input_parameter< const arma::uvec& >::type index(indexSEXP);
-    Rcpp::traits::input_parameter< const arma::vec& >::type std_x(std_xSEXP);
-    Rcpp::traits::input_parameter< const bool >::type std_y(std_ySEXP);
-    Rcpp::traits::input_parameter< const bool >::type squared(squaredSEXP);
-    rcpp_result_gen = Rcpp::wrap(LBInspectCpp(par, sample, units, n, family, index, std_x, std_y, squared));
-    return rcpp_result_gen;
-END_RCPP
-}
-// Quantile
-Rcpp::NumericVector Quantile(const arma::vec& x, const arma::vec& probs);
-RcppExport SEXP _betaLB_Quantile(SEXP xSEXP, SEXP probsSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const arma::vec& >::type x(xSEXP);
-    Rcpp::traits::input_parameter< const arma::vec& >::type probs(probsSEXP);
-    rcpp_result_gen = Rcpp::wrap(Quantile(x, probs));
-    return rcpp_result_gen;
-END_RCPP
-}
-// StrRegressionofVechSigmaMat
-Rcpp::List StrRegressionofVechSigmaMat(const arma::mat& vechsigmacap, const arma::uword& k);
-RcppExport SEXP _betaLB_StrRegressionofVechSigmaMat(SEXP vechsigmacapSEXP, SEXP kSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const arma::mat& >::type vechsigmacap(vechsigmacapSEXP);
-    Rcpp::traits::input_parameter< const arma::uword& >::type k(kSEXP);
-    rcpp_result_gen = Rcpp::wrap(StrRegressionofVechSigmaMat(vechsigmacap, k));
-    return rcpp_result_gen;
-END_RCPP
-}
 
 static const R_CallMethodDef CallEntries[] = {
     {"_betaLB_LBBatchCpp", (DL_FUNC) &_betaLB_LBBatchCpp, 6},
-    {"_betaLB_LBInspectCpp", (DL_FUNC) &_betaLB_LBInspectCpp, 9},
-    {"_betaLB_Quantile", (DL_FUNC) &_betaLB_Quantile, 2},
-    {"_betaLB_StrRegressionofVechSigmaMat", (DL_FUNC) &_betaLB_StrRegressionofVechSigmaMat, 2},
     {NULL, NULL, 0}
 };
 

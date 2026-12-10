@@ -36,10 +36,12 @@
 #'
 #' @keywords methods
 #' @export
-print.eslb <- function(x,
-                       alpha = NULL,
-                       digits = 4,
-                       ...) {
+print.eslb <- function(
+  x,
+  alpha = NULL,
+  digits = 4,
+  ...
+) {
   print.summary.eslb(
     x = summary.eslb(
       object = x,
@@ -87,10 +89,12 @@ print.eslb <- function(x,
 #'
 #' @keywords methods
 #' @export
-summary.eslb <- function(object,
-                         alpha = NULL,
-                         digits = 4,
-                         ...) {
+summary.eslb <- function(
+  object,
+  alpha = NULL,
+  digits = 4,
+  ...
+) {
   bad_digits <- !is.numeric(x = digits) || length(x = digits) != 1L ||
     !is.finite(x = digits) || digits < 0 || digits != floor(x = digits)
   if (bad_digits) {
@@ -158,8 +162,10 @@ summary.eslb <- function(object,
 #'
 #' @keywords methods
 #' @export
-print.summary.eslb <- function(x,
-                               ...) {
+print.summary.eslb <- function(
+  x,
+  ...
+) {
   print_summary <- attr(
     x = x,
     which = "print_summary"
@@ -236,8 +242,10 @@ print.summary.eslb <- function(x,
 #'
 #' @keywords methods
 #' @export
-vcov.eslb <- function(object,
-                      ...) {
+vcov.eslb <- function(
+  object,
+  ...
+) {
   stop("A covariance matrix is not defined for likelihood-based intervals.")
 }
 
@@ -271,8 +279,10 @@ vcov.eslb <- function(object,
 #'
 #' @keywords methods
 #' @export
-coef.eslb <- function(object,
-                      ...) {
+coef.eslb <- function(
+  object,
+  ...
+) {
   object$est
 }
 
@@ -315,10 +325,12 @@ coef.eslb <- function(object,
 #'
 #' @keywords methods
 #' @export
-confint.eslb <- function(object,
-                         parm = NULL,
-                         level = 0.95,
-                         ...) {
+confint.eslb <- function(
+  object,
+  parm = NULL,
+  level = 0.95,
+  ...
+) {
   bad_level <- !is.numeric(x = level) || length(x = level) != 1L ||
     !is.finite(x = level) || level <= 0 || level >= 1
   if (bad_level) {
