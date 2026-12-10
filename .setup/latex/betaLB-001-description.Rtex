@@ -38,7 +38,7 @@
 %     )
 %   )
 %   cat(
-%     rProject:::.PreambleBiblatex(
+%     .PreambleBiblatex(
 %       path = root$find_file(
 %         ".setup",
 %         "latex",
@@ -48,7 +48,7 @@
 %   )
 % } else {
 %   cat(
-%     rProject:::.PreambleBiblatexCombined(
+%     .PreambleBiblatexCombined(
 %       path = root$find_file(
 %         ".setup",
 %         "latex",
