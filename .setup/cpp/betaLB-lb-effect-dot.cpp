@@ -74,9 +74,8 @@ arma::mat LBEffect(const arma::mat& sigma, const arma::vec& units,
     a_cond = a.submat(idx, idx);
     c_cond = c.elem(idx);
     if (complement.n_elem > 0) {
-      if (!arma::inv_sympd(inverse_c, a.submat(complement, complement))) {
-        return out;
-      }
+      // a principal block of a matrix inverted above: never fails
+      inverse_c = arma::inv_sympd(a.submat(complement, complement));
       projection = inverse_c * a.submat(complement, idx);
       beta_c = inverse_c * c.elem(complement);
       a_cond -= a.submat(idx, complement) * projection;

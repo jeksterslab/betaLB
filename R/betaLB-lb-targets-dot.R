@@ -15,21 +15,34 @@
 .LBTargets <- function(data, args) {
   store <- new.env(parent = emptyenv())
   store$targets <- list()
-  .Add <- function(kind, label, family, index = integer(length = 0),
-                   image = "identity") {
+  .Add <- function(
+    kind,
+    label,
+    family,
+    index = integer(length = 0),
+    image = "identity"
+  ) {
     id <- paste(kind, label, sep = ":")
     if (kind %in% c("beta", "diffbeta")) {
       id <- paste0(
-        id, "|std_y=", as.integer(x = args$std_y),
-        "|std_x=", paste(as.integer(x = args$std_x[index]), collapse = "")
+        id,
+        "|std_y=",
+        as.integer(x = args$std_y),
+        "|std_x=",
+        paste(as.integer(x = args$std_x[index]), collapse = "")
       )
     }
     if (id %in% names(x = store$targets)) {
       stop("Duplicate effect labels; rename the predictor blocks.")
     }
     store$targets[[id]] <- list(
-      id = id, kind = kind, label = label, family = family,
-      index = index, image = image, std_y = args$std_y,
+      id = id,
+      kind = kind,
+      label = label,
+      family = family,
+      index = index,
+      image = image,
+      std_y = args$std_y,
       std_x = args$std_x
     )
   }
@@ -43,8 +56,10 @@
         for (j in seq_len(length.out = ncol(x = pairs))) {
           index <- pairs[, j]
           .Add(
-            kind = kind, label = paste(data$xnames[index], collapse = " - "),
-            family = "diff", index = index
+            kind = kind,
+            label = paste(data$xnames[index], collapse = " - "),
+            family = "diff",
+            index = index
           )
         }
       }
@@ -52,7 +67,8 @@
       if (kind == "fsq") {
         .Add(kind = kind, label = "fsq", family = "rsq", image = "fsq")
       }
-      family <- switch(EXPR = kind,
+      family <- switch(
+        EXPR = kind,
         beta = "beta",
         scor = "sr",
         pcor = "pr",
@@ -66,19 +82,25 @@
       }
       for (j in seq_len(length.out = data$p)) {
         .Add(
-          kind = kind, label = data$xnames[j], family = family,
-          index = j, image = image
+          kind = kind,
+          label = data$xnames[j],
+          family = family,
+          index = j,
+          image = image
         )
       }
       if (kind %in% c("deltarsq", "fsq")) {
         for (name in names(x = args$blocks)) {
           .Add(
-            kind = kind, label = paste0("block:", name),
+            kind = kind,
+            label = paste0("block:", name),
             family = if (kind == "fsq") {
               "block_f"
             } else {
               "delta"
-            }, index = args$blocks[[name]], image = "square"
+            },
+            index = args$blocks[[name]],
+            image = "square"
           )
         }
       }

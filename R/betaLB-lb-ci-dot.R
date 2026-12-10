@@ -11,8 +11,10 @@
 #' @examples
 #' # Used by the summary and confint methods.
 #' @noRd
-.LBCI <- function(object,
-                  alpha = NULL) {
+.LBCI <- function(
+  object,
+  alpha = NULL
+) {
   stored <- object$args$alpha
   if (is.null(x = alpha)) {
     alpha <- stored

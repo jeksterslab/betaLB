@@ -16,8 +16,10 @@
 #' object <- structure(list(lm_process = list(p = 2)), class = "betalb")
 #' .CheckLB(object = object)
 #' @noRd
-.CheckLB <- function(object,
-                     p_min = 1) {
+.CheckLB <- function(
+  object,
+  p_min = 1
+) {
   stopifnot(
     inherits(
       x = object,

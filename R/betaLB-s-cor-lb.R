@@ -52,8 +52,10 @@
 #' @family Beta Likelihood-Based Functions
 #' @keywords betaLB scor
 #' @export
-SCorLB <- function(object,
-                   alpha = c(0.05, 0.01, 0.001)) {
+SCorLB <- function(
+  object,
+  alpha = c(0.05, 0.01, 0.001)
+) {
   .CheckLB(object = object)
   .ESLB(
     object = object,

@@ -60,12 +60,3 @@ LBEndpoint LBSolve(const arma::mat& starts, const arma::mat& sample,
 Rcpp::List LBBatchCpp(const arma::mat& sample, const arma::vec& units,
                       const double n, const Rcpp::List& requests,
                       const double tolerance, const int maxeval);
-Rcpp::List LBInspectCpp(const arma::vec& par, const arma::mat& sample,
-                        const arma::vec& units, const double n,
-                        const int family, const arma::uvec& index,
-                        const arma::vec& std_x, const bool std_y,
-                        const bool squared);
-Rcpp::NumericVector Quantile(const arma::vec& x, const arma::vec& probs);
-arma::mat SymofVechCpp(const arma::rowvec& x, const arma::uword& k);
-Rcpp::List StrRegressionofVechSigmaMat(const arma::mat& vechsigmacap,
-                                       const arma::uword& k);

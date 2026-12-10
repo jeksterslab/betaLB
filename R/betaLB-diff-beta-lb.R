@@ -52,8 +52,10 @@
 #' @family Beta Likelihood-Based Functions
 #' @keywords betaLB diff
 #' @export
-DiffBetaLB <- function(object,
-                       alpha = c(0.05, 0.01, 0.001)) {
+DiffBetaLB <- function(
+  object,
+  alpha = c(0.05, 0.01, 0.001)
+) {
   .CheckLB(
     object = object,
     p_min = 2

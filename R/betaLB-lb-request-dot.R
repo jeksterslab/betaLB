@@ -22,7 +22,8 @@
   smooth <- .LBEffect(sigma = data$sigma, target = target, units = data$units)
   r <- length(x = smooth$value)
   j_par <- vapply(
-    X = seq_along(along.with = par), FUN = function(j) {
+    X = seq_along(along.with = par),
+    FUN = function(j) {
       dl <- matrix(data = 0, nrow = k, ncol = k)
       i <- decoded$ij[j, 1L]
       q <- decoded$ij[j, 2L]
@@ -33,7 +34,8 @@
       }
       ds <- dl %*% t(x = decoded$l) + decoded$l %*% t(x = dl)
       ds[decoded$ij]
-    }, FUN.VALUE = numeric(length = length(x = par))
+    },
+    FUN.VALUE = numeric(length = length(x = par))
   )
   j_inverse <- solve(a = j_par)
   cov_par <- j_inverse %*% data$gamma_n %*% t(x = j_inverse) / data$n
@@ -43,13 +45,16 @@
     direction <- drop(x = cov_par %*% gradients[, j])
     direction <- direction / sqrt(x = sum(direction * gradients[, j]))
     starts <- cbind(
-      starts, par + 0.25 * sqrt(x = calibration$cutoff) * direction,
+      starts,
+      par + 0.25 * sqrt(x = calibration$cutoff) * direction,
       par - 0.25 * sqrt(x = calibration$cutoff) * direction
     )
   }
   squared <- r > 1L
   objective <- .LBObjective(
-    par = par, data = data, target = target,
+    par = par,
+    data = data,
+    target = target,
     squared = squared
   )
   scale <- if (squared) {
@@ -57,13 +62,18 @@
     gradient_variance <- sum(objective$gradient * projected_gradient)
     max(
       sqrt(x = calibration$cutoff * gradient_variance),
-      calibration$cutoff * max(diag(x = calibration$v_n)) / data$n, 1e-10
+      calibration$cutoff * max(diag(x = calibration$v_n)) / data$n,
+      1e-10
     )
   } else {
     sqrt(x = calibration$cutoff * calibration$v_n[1L, 1L] / data$n)
   }
   nonnegative <- target$family %in% c(
-    "pr", "rsq", "delta", "local_f", "block_f"
+    "pr",
+    "rsq",
+    "delta",
+    "local_f",
+    "block_f"
   )
   index <- if (target$family == "rsq") {
     seq_len(length.out = data$p)
@@ -84,15 +94,31 @@
     std_y <- TRUE
   }
   families <- c(
-    "beta", "diff", "sr", "pr", "local_f", "rsq", "delta", "block_f"
+    "beta",
+    "diff",
+    "sr",
+    "pr",
+    "local_f",
+    "rsq",
+    "delta",
+    "block_f"
   )
   list(
     family = match(x = target$family, table = families) - 1L,
-    index = as.integer(x = index - 1L), std_x = as.numeric(x = std_x),
-    std_y = std_y, squared = squared, starts = starts, scale = scale,
-    cutoff = calibration$cutoff, null_lr = null$loss, null_par = null$par,
-    key = paste(target$family, paste(index, collapse = ","),
-      paste(std_x, collapse = ","), std_y,
+    index = as.integer(x = index - 1L),
+    std_x = as.numeric(x = std_x),
+    std_y = std_y,
+    squared = squared,
+    starts = starts,
+    scale = scale,
+    cutoff = calibration$cutoff,
+    null_lr = null$loss,
+    null_par = null$par,
+    key = paste(
+      target$family,
+      paste(index, collapse = ","),
+      paste(std_x, collapse = ","),
+      std_y,
       sep = ":"
     )
   )

@@ -8,11 +8,14 @@ lapply(
       desc = paste(text, "handles zero without a singular scalar scale"),
       code = {
         orthogonal <- qr.Q(qr = qr(x = cbind(
-          1, betaLB::nas1982$NARTIC, betaLB::nas1982$PCTGRT,
+          1,
+          betaLB::nas1982$NARTIC,
+          betaLB::nas1982$PCTGRT,
           betaLB::nas1982$QUALITY
         )))
         fixture <- data.frame(
-          y = orthogonal[, 4L], x1 = orthogonal[, 2L],
+          y = orthogonal[, 4L],
+          x1 = orthogonal[, 2L],
           x2 = orthogonal[, 3L]
         )
         d <- betaLB:::.LBData(object = stats::lm(
@@ -43,7 +46,8 @@ lapply(
           expected = out$calibration$cutoff
         )
         out <- .LBReference(
-          data = d, target = list(family = "pr", index = 1L),
+          data = d,
+          target = list(family = "pr", index = 1L),
           type = "robust"
         )
         testthat::expect_identical(object = out$status, expected = "ok")
@@ -55,7 +59,8 @@ lapply(
         for (type in c("mvn", "robust")) {
           native <- betaLB::BetaLB(
             object = stats::lm(formula = y ~ x1 + x2, data = fixture),
-            type = type, alpha = 0.05
+            type = type,
+            alpha = 0.05
           )
           rsq <- betaLB::RSqLB(object = native, alpha = 0.05)
           ci <- stats::confint(object = rsq, parm = "rsq")

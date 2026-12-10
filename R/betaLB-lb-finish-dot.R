@@ -13,7 +13,9 @@
 #' @noRd
 .LBFinish <- function(endpoints, data, target, request) {
   smooth <- .LBEffect(
-    sigma = data$sigma, target = target, units = data$units
+    sigma = data$sigma,
+    target = target,
+    units = data$units
   )$value
   nonnegative <- target$image != "identity"
   estimate <- if (nonnegative) {
@@ -22,7 +24,8 @@
     smooth[1L]
   }
   bounds <- vapply(
-    X = endpoints, FUN = function(x) {
+    X = endpoints,
+    FUN = function(x) {
       x$bound
     },
     FUN.VALUE = numeric(length = 1)
@@ -34,17 +37,21 @@
       bounds <- sort(x = bounds^2)
     } else {
       bounds[] <- NA_real_
-      endpoints <- lapply(X = endpoints, FUN = function(x) {
-        if (x$status %in% c("ok", "boundary_zero")) {
-          x$status <- "verification_failed"
+      endpoints <- lapply(
+        X = endpoints,
+        FUN = function(x) {
+          if (x$status %in% c("ok", "boundary_zero")) {
+            x$status <- "verification_failed"
+          }
+          x
         }
-        x
-      })
+      )
     }
     if (!is.null(x = request) && request$null_lr <= request$cutoff) {
       null <- .LBLoss(par = request$null_par, data = data)
       null_effect <- .LBEffect(
-        sigma = null$sigma, target = target,
+        sigma = null$sigma,
+        target = target,
         units = data$units
       )$value
       feasible_zero <- is.finite(x = null$value) &&
@@ -53,10 +60,15 @@
       if (feasible_zero) {
         bounds[1L] <- 0
         endpoints[[1L]] <- list(
-          bound = 0, par = request$null_par,
-          status = "boundary_zero", lr = null$value,
-          constraint = 0, stationarity = 0,
-          evaluations = 1L, iterations = 0L, retries = 0L,
+          bound = 0,
+          par = request$null_par,
+          status = "boundary_zero",
+          lr = null$value,
+          constraint = 0,
+          stationarity = 0,
+          evaluations = 1L,
+          iterations = 0L,
+          retries = 0L,
           backend = "cpp"
         )
       }
@@ -81,7 +93,9 @@
     endpoints[[j]]$image <- target$image
   }
   list(
-    estimate = values[1L], lower = values[2L], upper = values[3L],
+    estimate = values[1L],
+    lower = values[2L],
+    upper = values[3L],
     endpoints = endpoints
   )
 }

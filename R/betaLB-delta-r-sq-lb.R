@@ -83,9 +83,11 @@
 #' @family Beta Likelihood-Based Functions
 #' @keywords betaLB deltarsq
 #' @export
-DeltaRSqLB <- function(object,
-                       alpha = c(0.05, 0.01, 0.001),
-                       blocks = NULL) {
+DeltaRSqLB <- function(
+  object,
+  alpha = c(0.05, 0.01, 0.001),
+  blocks = NULL
+) {
   .CheckLB(
     object = object,
     p_min = 2

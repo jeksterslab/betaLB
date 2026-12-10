@@ -66,9 +66,11 @@
 #' @family Beta Likelihood-Based Functions
 #' @keywords betaLB fsq
 #' @export
-FSqLB <- function(object,
-                  alpha = c(0.05, 0.01, 0.001),
-                  blocks = NULL) {
+FSqLB <- function(
+  object,
+  alpha = c(0.05, 0.01, 0.001),
+  blocks = NULL
+) {
   .CheckLB(object = object)
   .ESLB(
     object = object,

@@ -14,7 +14,9 @@
 #' )
 #' @noRd
 .LBEffect <- function(
-  sigma, target, units = rep(x = 1, times = nrow(x = sigma))
+  sigma,
+  target,
+  units = rep(x = 1, times = nrow(x = sigma))
 ) {
   k <- nrow(x = sigma)
   p <- k - 1L
@@ -35,8 +37,14 @@
   family <- match.arg(
     arg = target$family,
     choices = c(
-      "beta", "diff", "sr", "pr", "local_f",
-      "rsq", "delta", "block_f"
+      "beta",
+      "diff",
+      "sr",
+      "pr",
+      "local_f",
+      "rsq",
+      "delta",
+      "block_f"
     )
   )
   std_x <- target$std_x
@@ -55,7 +63,8 @@
     }
   } else if (family %in% c("sr", "pr", "local_f")) {
     vj <- 1 / inverse[idx, idx]
-    denominator <- switch(EXPR = family,
+    denominator <- switch(
+      EXPR = family,
       sr = vy,
       pr = error + beta[idx]^2 * vj,
       local_f = error
@@ -88,8 +97,10 @@
     roots <- sqrt(x = eig$values)
     inverse_root <- tcrossprod(
       x = sweep(
-        x = eig$vectors, MARGIN = 2L,
-        STATS = roots, FUN = "/"
+        x = eig$vectors,
+        MARGIN = 2L,
+        STATS = roots,
+        FUN = "/"
       ),
       y = eig$vectors
     )
@@ -171,7 +182,8 @@
         derivative <- drop(x = inverse_root %*% d_rvec + d_root %*% r_vec)
       }
       as.numeric(x = derivative)
-    }, FUN.VALUE = numeric(length = length(x = value))
+    },
+    FUN.VALUE = numeric(length = length(x = value))
   )
   list(
     value = as.numeric(x = value),

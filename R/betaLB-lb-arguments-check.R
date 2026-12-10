@@ -18,8 +18,15 @@
 #'   blocks = NULL, control = list(), data = d
 #' )
 #' @noRd
-.CheckLBArguments <- function(type, alpha, std_y, std_x, blocks,
-                              control, data) {
+.CheckLBArguments <- function(
+  type,
+  alpha,
+  std_y,
+  std_x,
+  blocks,
+  control,
+  data
+) {
   bad_type <- !is.character(x = type) || length(x = type) != 1L ||
     is.na(x = type) || !type %in% c("mvn", "robust")
   if (bad_type) {
@@ -55,19 +62,22 @@
   if (bad_blocks) {
     stop("blocks must be a uniquely named list.")
   }
-  blocks <- lapply(X = blocks, FUN = function(block) {
-    if (is.character(x = block)) {
-      block <- match(x = block, table = data$xnames)
+  blocks <- lapply(
+    X = blocks,
+    FUN = function(block) {
+      if (is.character(x = block)) {
+        block <- match(x = block, table = data$xnames)
+      }
+      bad_block <- !is.numeric(x = block) || length(x = block) == 0L ||
+        anyNA(x = block) || any(x = !is.finite(x = block)) ||
+        any(x = block != floor(x = block)) ||
+        any(x = block < 1 | block > data$p) || anyDuplicated(x = block)
+      if (bad_block) {
+        stop("Each block must identify distinct existing predictor columns.")
+      }
+      as.integer(x = block)
     }
-    bad_block <- !is.numeric(x = block) || length(x = block) == 0L ||
-      anyNA(x = block) || any(x = !is.finite(x = block)) ||
-      any(x = block != floor(x = block)) ||
-      any(x = block < 1 | block > data$p) || anyDuplicated(x = block)
-    if (bad_block) {
-      stop("Each block must identify distinct existing predictor columns.")
-    }
-    as.integer(x = block)
-  })
+  )
   control_names <- names(x = control)
   bad_control <- is.null(x = control_names) ||
     anyDuplicated(x = control_names) ||
@@ -94,7 +104,12 @@
     stop("Require positive integer maxeval and tolerance in (0, 0.001].")
   }
   list(
-    type = type, alpha = alpha, effects = character(length = 0),
-    std_y = std_y, std_x = std_x, blocks = blocks, control = control
+    type = type,
+    alpha = alpha,
+    effects = character(length = 0),
+    std_y = std_y,
+    std_x = std_x,
+    blocks = blocks,
+    control = control
   )
 }

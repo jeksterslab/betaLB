@@ -5,7 +5,8 @@ lapply(
     testthat::skip_on_cran()
     testthat::test_that(
       desc = paste(
-        text, "recovers the normal law and rejects degenerate scales"
+        text,
+        "recovers the normal law and rejects degenerate scales"
       ),
       code = {
         d <- betaLB:::.LBData(
@@ -17,8 +18,10 @@ lapply(
         d$gamma_adf <- d$gamma_n
         target <- list(family = "rsq")
         out <- betaLB:::.LBCalibration(
-          data = d, target = target,
-          type = "robust", alpha = 0.05
+          data = d,
+          target = target,
+          type = "robust",
+          alpha = 0.05
         )
         testthat::expect_equal(object = out$eigenvalues, expected = c(1, 1))
         testthat::expect_equal(
@@ -31,14 +34,18 @@ lapply(
         )
         d$gamma_adf <- 3 * d$gamma_n
         out <- betaLB:::.LBCalibration(
-          data = d, target = target,
-          type = "robust", alpha = 0.05
+          data = d,
+          target = target,
+          type = "robust",
+          alpha = 0.05
         )
         testthat::expect_equal(object = out$scale, expected = 3)
         d$gamma_adf[] <- 0
         out <- betaLB:::.LBCalibration(
-          data = d, target = target,
-          type = "robust", alpha = 0.05
+          data = d,
+          target = target,
+          type = "robust",
+          alpha = 0.05
         )
         testthat::expect_identical(
           object = out$status,
@@ -47,8 +54,10 @@ lapply(
         testthat::expect_true(object = is.na(x = out$cutoff))
         testthat::expect_error(
           object = betaLB:::.LBCalibration(
-            data = d, target = target,
-            type = "mvn", alpha = NA_real_
+            data = d,
+            target = target,
+            type = "mvn",
+            alpha = NA_real_
           )
         )
       }

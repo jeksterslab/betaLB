@@ -16,8 +16,10 @@
   n <- nrow(x = z_mat)
   k <- ncol(x = z_mat)
   d_mat <- sweep(
-    x = z_mat, MARGIN = 2L,
-    STATS = colMeans(x = z_mat), FUN = "-"
+    x = z_mat,
+    MARGIN = 2L,
+    STATS = colMeans(x = z_mat),
+    FUN = "-"
   )
   units <- sqrt(x = colSums(x = d_mat^2) / n)
   d_mat <- sweep(x = d_mat, MARGIN = 2L, STATS = units, FUN = "/")
@@ -27,11 +29,14 @@
     X = seq_len(length.out = nrow(x = ij)),
     FUN = function(j) {
       d_mat[, ij[j, 1L]] * d_mat[, ij[j, 2L]]
-    }, FUN.VALUE = numeric(length = n)
+    },
+    FUN.VALUE = numeric(length = n)
   )
   u_mat <- sweep(
-    x = u_mat, MARGIN = 2L,
-    STATS = s_mat[ij], FUN = "-"
+    x = u_mat,
+    MARGIN = 2L,
+    STATS = s_mat[ij],
+    FUN = "-"
   )
   gamma_adf <- crossprod(x = u_mat) / n
   gamma_n <- matrix(data = 0, nrow = nrow(x = ij), ncol = nrow(x = ij))
@@ -46,9 +51,15 @@
     }
   }
   list(
-    sigma = s_mat, n = n, p = k - 1L, units = units, ij = ij,
-    gamma_n = gamma_n, gamma_adf = gamma_adf,
-    xnames = colnames(x = x_mat), rows = rownames(x = x_mat),
+    sigma = s_mat,
+    n = n,
+    p = k - 1L,
+    units = units,
+    ij = ij,
+    gamma_n = gamma_n,
+    gamma_adf = gamma_adf,
+    xnames = colnames(x = x_mat),
+    rows = rownames(x = x_mat),
     call = stats::getCall(x = object)
   )
 }

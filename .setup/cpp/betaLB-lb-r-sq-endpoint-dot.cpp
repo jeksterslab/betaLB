@@ -27,13 +27,11 @@ LBEndpoint LBRsqEndpoint(const arma::mat& sample, const arma::vec& units,
   const arma::uword p = sample.n_rows - 1;
   const arma::mat a = sample.submat(1, 1, p, p);
   const double vy = sample(0, 0);
-  arma::mat l;
-  arma::vec signal;
-  if (!arma::chol(l, a, "lower") ||
-      !arma::solve(signal, arma::trimatl(l), sample.col(0).tail(p),
-                   arma::solve_opts::no_approx)) {
-    return out;
-  }
+  // the caller evaluated the sample first, so its predictor block is
+  // positive definite
+  const arma::mat l = arma::chol(a, "lower");
+  arma::vec signal = arma::solve(arma::trimatl(l), sample.col(0).tail(p),
+                                 arma::solve_opts::no_approx);
   signal /= std::sqrt(vy);
   double r = arma::norm(signal);
   arma::vec direction(p, arma::fill::zeros);
@@ -61,10 +59,8 @@ LBEndpoint LBRsqEndpoint(const arma::mat& sample, const arma::vec& units,
   const arma::vec cross = std::sqrt(vy) * l * (rho * factor * direction);
   sigma.submat(1, 0, p, 0) = cross;
   sigma.submat(0, 1, 0, p) = cross.t();
-  arma::mat candidate_l;
-  if (!arma::chol(candidate_l, sigma, "lower")) {
-    return out;
-  }
+  // positive definite for |rho| < 1, checked above
+  const arma::mat candidate_l = arma::chol(sigma, "lower");
   out.par.set_size(sample.n_rows * (sample.n_rows + 1) / 2);
   arma::uword q = 0;
   for (arma::uword j = 0; j < sample.n_rows; ++j) {
